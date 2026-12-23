@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tau2Braak stages a single [18F]MK-6240 Tau-PET scan from Braak 0 to VI without MRI: discrete flow matching samples the subject's Braak regions from the PET, one ordinal network stages it, and rule rollouts certify the stage.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tau2Braak">
+<meta property="og:description" content="MRI-Free Tau-PET Braak Staging via Discrete Flow Matching for Alzheimer's Disease.">
+<meta property="og:url" content="https://xeilwcm.github.io/Tau2Braak/">
+<meta property="og:image" content="https://xeilwcm.github.io/Tau2Braak/static/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<title>Tau2Braak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+
+<!--
+  PLACEHOLDERS to fill before or after going public. Search this file for data-placeholder:
+    ARXIV_LINK    the arXiv abstract page
+    BIBTEX        the BibTeX entry, once the paper is on arXiv
+  Author photos live in static/img/authors/ as square JPGs (400 x 400 px). If a photo is missing, the initials are
+  shown instead.
+-->
+
+<nav class="topnav" id="topnav" aria-label="Sections">
+  <div class="topnav__inner">
+    <a class="topnav__brand wordmark" href="#top" aria-label="Tau2Braak, back to top"><span class="tau">Tau</span><span class="two">2</span><span class="braak">Braak</span></a>
+    <div class="topnav__links">
+      <a href="#abstract">Abstract</a>
+      <a href="#overview">Overview</a>
+      <a href="#video">Video</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#citation">BibTeX</a>
+    </div>
+    <a class="topnav__cta" href="https://github.com/XEILWCM/Tau2Braak">Code</a>
+  </div>
+</nav>
+
+<!-- ============================ TITLE BLOCK ============================ -->
+<header class="hero" id="top">
+  <div class="wrap wrap--wide">
+    <div class="hero__wordmark wordmark" role="img" aria-label="Tau2Braak"><span class="tau">Tau</span><span class="two">2</span><span class="braak">Braak</span></div>
+    <h1 class="hero__title">Tau2Braak: MRI-Free Tau-PET Braak Staging via Discrete Flow Matching for Alzheimer&rsquo;s&nbsp;Disease</h1>
+    <p class="hero__venue">Under Review</p>
+
+    <ul class="authors" aria-label="Authors">
+      <li><a class="author" href="https://sauravdosi.com/"><span class="avatar" data-initials="SD"><img src="static/img/authors/saurav-dosi.jpg" alt="" width="400" height="400" loading="eager"></span><span class="author__name">Saurav Dosi<sup>1,&#9993;</sup></span></a></li>
+      <li><a class="author" href="https://medphysics.med.ufl.edu/division-of-medical-physics/faculty-facilities/residents-2/wanbin-tan-phd/"><span class="avatar" data-initials="WT"><img src="static/img/authors/wanbin-tan.jpg" alt="" width="400" height="400" loading="eager"></span><span class="author__name">Wanbin Tan<sup>2</sup></span></a></li>
+      <li><a class="author" href="https://users.encs.concordia.ca/~hrivaz/"><span class="avatar" data-initials="HR"><img src="static/img/authors/hassan-rivaz.jpg" alt="" width="400" height="400" loading="eager"></span><span class="author__name">Hassan Rivaz<sup>3</sup></span></a></li>
+      <li><a class="author" href="https://radiology.weill.cornell.edu/research/brain-health-imaging-institute-bhii/gloria-chiang-laboratory"><span class="avatar" data-initials="GC"><img src="static/img/authors/gloria-chiang.jpg" alt="" width="400" height="400" loading="eager"></span><span class="author__name">Gloria Chiang<sup>1</sup></span></a></li>
+      <li><a class="author" href="https://radiology.weill.cornell.edu/research/x-ray-emission-imaging-laboratory-xeil/amir-h-goldan-laboratory"><span class="avatar" data-initials="AG"><img src="static/img/authors/amir-goldan.jpg" alt="" width="400" height="400" loading="eager"></span><span class="author__name">Amir H. Goldan<sup>1</sup></span></a></li>
+    </ul>
+    <p class="hero__byline">for the Alzheimer&rsquo;s Disease Neuroimaging Initiative<sup>*</sup></p>
+    <p class="hero__affil"><sup>1</sup>Weill Cornell Medicine &emsp; <sup>2</sup>University of Florida &emsp; <sup>3</sup>Mila &ndash; Quebec AI Institute</p>
+    <p class="hero__contact"><sup>&#9993;</sup>Corresponding author: <a href="mailto:sdo4011@med.cornell.edu">sdo4011@med.cornell.edu</a></p>
+
+    <div class="actions">
+      <span class="btn btn--soon" aria-disabled="true" data-placeholder="ARXIV_LINK">
+        <span class="ico-arxiv" aria-hidden="true">arXiv</span><span>arXiv (Coming Soon)</span></span>
+      <a class="btn" href="https://github.com/XEILWCM/Tau2Braak">
+        <img class="emoji" src="static/img/icons/github.svg" alt="" width="18" height="18"><span>Code</span></a>
+      <a class="btn" href="#video">
+        <img class="emoji" src="static/img/icons/clapper.svg" alt="" width="18" height="18"><span>Video</span></a>
+      <a class="btn" href="#citation">
+        <img class="emoji" src="static/img/icons/link.svg" alt="" width="18" height="18"><span>BibTeX</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- =============================== TEASER =============================== -->
+<section class="teaser" aria-label="Teaser">
+  <div class="wrap wrap--wide">
+    <video class="teaser__video" src="static/video/teaser.mp4" poster="static/video/teaser_poster.jpg" autoplay muted loop playsinline aria-label="Tau2Braak in 15 seconds"></video>
+    <p class="teaser__cap"><b>Tau2Braak</b> stages a single [<sup>18</sup>F]MK-6240 Tau-PET scan from Braak 0 to VI, with no MRI.</p>
+  </div>
+</section>
+
+<!-- ============================== ABSTRACT ============================== -->
+<section class="section" id="abstract" aria-labelledby="abstract-h">
+  <div class="wrap">
+    <h2 class="h2" id="abstract-h">Abstract</h2>
+    <div class="text">
+      <p>Most positron emission tomography (PET) studies of Alzheimer&rsquo;s disease report amyloid positivity, whereas Tau-PET Braak staging shows how far neurofibrillary tangles have spread. Automated Braak staging needs a structural MRI, a second scan that adds cost and is often unavailable, or replaces the subject&rsquo;s anatomy with a population template. We hypothesise that Tau-PET alone suffices and present <b>Tau2Braak</b>, which stages a single [<sup>18</sup>F]MK-6240 Tau-PET scan from Braak 0 to VI, with three novel contributions: (1) <b>MRI-Free Braak Staging</b>, (2) <b>Generative Anatomy with Rule Rollouts</b> and (3) <b>Labelled Synthetic Tau-PET Generation</b> (SynTauGen). Discrete flow matching samples plausible Braak anatomies from PET alone, and one ordinal network averages its prediction over them. Reading the expert rule on every sample certifies the stage when these rule rollouts agree and flags the rest for MRI, and synthetic scans balance and expand the training set. Against expert labels for 167 scans from two sites, in 5-fold cross-validation, Tau2Braak reaches 84.9% 7-stage and 89.6% 4-class accuracy in seconds per scan, on par with the MRI approach. Without retraining, it reaches 77.1% and 80.5% on ADNI4 and 69.8% and 72.8% on NACC.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== OVERVIEW ============================== -->
+<section class="section section--band" id="overview" aria-labelledby="overview-h">
+  <div class="wrap">
+    <h2 class="h2" id="overview-h">Overview</h2>
+    <p class="lede">Braak staging reads tau in each subject&rsquo;s own brain regions, so today it needs a second scan, an MRI. Tau2Braak samples those regions from the Tau-PET itself, stages the scan with one ordinal network, and certifies the stage when the expert rule agrees on every sample.</p>
+
+    <div class="questions">
+      <article class="q">
+        <p class="q__who">MRI-Based Readers</p>
+        <p class="q__ask">&ldquo;Where are this subject&rsquo;s Braak regions?&rdquo;</p>
+        <p class="q__how">Use the subject&rsquo;s own regions, but need a second scan, an MRI, which FreeSurfer segments in hours with human intervention.</p>
+        <p class="q__eg">Sch&ouml;ll et al. &middot; MK-6240 SUVR cut-offs &middot; THETA</p>
+      </article>
+      <article class="q">
+        <p class="q__who">MRI-Free Methods</p>
+        <p class="q__ask">&ldquo;Where are an average brain&rsquo;s Braak regions?&rdquo;</p>
+        <p class="q__how">Replace the subject&rsquo;s anatomy with a template or a learned warp.</p>
+        <p class="q__eg">Tracer-specific templates &middot; Rullmann et al. &middot; Pseudo-MRI</p>
+      </article>
+      <article class="q q--ours">
+        <p class="q__who">Tau2Braak</p>
+        <p class="q__ask">&ldquo;Which Braak regions does this PET support?&rdquo;</p>
+        <p class="q__how">Samples the subject&rsquo;s Braak regions from the Tau-PET with discrete flow matching, stages them with one network, and certifies the stage with rule rollouts.</p>
+        <p class="q__eg">No MRI &middot; Subject ROIs &middot; Seven stages &middot; Synthetic scans</p>
+      </article>
+    </div>
+
+    <ul class="stats" aria-label="Headline results">
+      <li class="stat"><span class="stat__val">84.9<small>%</small></span><span class="stat__lbl">7-stage accuracy in five-fold cross-validation (MRI route: 77.8%)</span></li>
+      <li class="stat"><span class="stat__val">77.1<small>%</small></span><span class="stat__lbl">On ADNI4, without retraining (MRI route: 70.2%)</span></li>
+      <li class="stat"><span class="stat__val">69.8<small>%</small></span><span class="stat__lbl">On NACC, without retraining (MRI route: 57.1%)</span></li>
+      <li class="stat"><span class="stat__val">1.3<small> s</small></span><span class="stat__lbl">To sample 8 Braak anatomies from the PET on one GPU</span></li>
+    </ul>
+    <p class="note">7-stage accuracy, means over the five cross-validation folds (Table 3); sampling time per scan (Table 4).</p>
+  </div>
+</section>
+
+<!-- =============================== VIDEO =============================== -->
+<section class="section" id="video" aria-labelledby="video-h">
+  <div class="wrap wrap--wide">
+    <h2 class="h2" id="video-h">Video</h2>
+    <figure class="player" style="margin-top:0">
+      <video controls preload="metadata" playsinline poster="static/video/video_poster.jpg" aria-label="Tau2Braak video">
+        <source src="static/video/tau2braak_video.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+</section>
+
+<!-- =============================== METHOD =============================== -->
+<section class="section section--band" id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <h2 class="h2" id="method-h">Method</h2>
+    <figure class="figure" style="margin-top:0">
+      <button class="zoom" type="button" data-full="static/img/fig1_overview.webp" aria-label="Enlarge the overview figure">
+        <img src="static/img/fig1_overview.webp" width="2400" height="790" alt="Tau2Braak overview: the standard MRI route and Tau2Braak's MRI-free route with rule rollouts" loading="lazy">
+      </button>
+      <figcaption><b>Tau2Braak overview.</b> The standard route (top) needs a second scan (T1 MRI), segmentation atlas and quality control. Tau2Braak (bottom) samples the Braak regions from the Tau-PET alone in seconds and averages one CNN over 8 samples. Rule rollouts (the expert rule per sample) certify the stage if all 8 agree (here Braak V, matches the expert) and flag the scan for MRI if they split (top middle).</figcaption>
+    </figure>
+
+    <h3 class="h3">Architecture</h3>
+    <figure class="figure" style="margin-top:0">
+      <button class="zoom" type="button" data-full="static/img/fig2_architecture.webp" aria-label="Enlarge the architecture figure">
+        <img src="static/img/fig2_architecture.webp" width="2400" height="984" alt="Tau2Braak architecture: data and expert labels, discrete flow matching, SynTauGen, TauStageCNN and rule rollouts" loading="lazy">
+      </button>
+      <figcaption><b>Tau2Braak architecture.</b> (a) Manual data acquisition and expert labelling. (b) Discrete flow matching samples Braak anatomies from the Tau-PET alone. (c) SynTauGen generates and labels the synthetic scans with the expert rule. (d) TauStageCNN performs stage prediction over average of the sampled anatomies. (e) Rule rollouts explain the stage and certify it or flag a split scan.</figcaption>
+    </figure>
+
+    <h3 class="h3">Discrete Flow Matching</h3>
+    <div class="text"><p>Discrete flow matching turns uniform noise into a label map. Six steps give one anatomy, and eight noise draws give eight plausible anatomies in about a second. TauStageCNN stages the PET with each sampled anatomy, and then averages.</p></div>
+    <figure class="clip">
+      <video src="static/video/dfm.mp4" poster="static/video/dfm_poster.jpg" autoplay muted loop playsinline aria-label="Eight anatomies sampled from one Tau-PET"></video>
+    </figure>
+
+    <h3 class="h3">Rule Rollouts</h3>
+    <div class="text"><p>The expert rule, read on each of eight samples, certifies the stage when all agree. When they split, the scan is flagged, and only flagged scans need the MRI route. Certifying the stages where all rollouts agree raises 7-stage accuracy on all three cohorts.</p></div>
+    <figure class="clip">
+      <video src="static/video/rollouts.mp4" poster="static/video/rollouts_poster.jpg" autoplay muted loop playsinline aria-label="Rule rollouts: agreement and disagreement"></video>
+    </figure>
+
+    <h3 class="h3">SynTauGen</h3>
+    <div class="text"><p>Real labelled scans are few, and stages II to IV are rare. SynTauGen&rsquo;s tau graph links regions whose tau rises together. From real scans, it makes new labelled ones in three ways: re-anatomization warps a scan and its regions into another subject&rsquo;s head shape, insertion adds hotspots along the tau graph, region by region, up to the target stage, and removal takes tau out of the latest regions. Each scan is labelled as per the expert rule, giving 200 per stage.</p></div>
+    <figure class="clip">
+      <video src="static/video/syntaugen.mp4" poster="static/video/syntaugen_poster.jpg" autoplay muted loop playsinline aria-label="SynTauGen: re-anatomization, insertion and removal"></video>
+    </figure>
+  </div>
+</section>
+
+<!-- =============================== RESULTS =============================== -->
+<section class="section" id="results" aria-labelledby="results-h">
+  <div class="wrap">
+    <h2 class="h2" id="results-h">Results</h2>
+    <div class="tablewrap">
+      <table class="tbl tbl--small">
+        <caption>7-stage accuracy (%), means over the five cross-validation folds. ADNI4 and NACC are external cohorts, staged without retraining.</caption>
+        <thead><tr><th>Method</th><th>MRI</th><th>Internal</th><th>ADNI4</th><th>NACC</th></tr></thead>
+        <tbody>
+          <tr><td>DenseNet121 (PET only)</td><td>&ndash;</td><td>68.4</td><td>56.8</td><td>53.9</td></tr>
+          <tr><td>nnU-Net + CNN</td><td>&ndash;</td><td>77.0</td><td>71.1</td><td>62.9</td></tr>
+          <tr><td>MRI + CNN (MRI route)</td><td>&#10003;</td><td>77.8</td><td>70.2</td><td>57.1</td></tr>
+          <tr class="is-ours"><td>Tau2Braak</td><td>&ndash;</td><td class="best">84.9</td><td class="best">77.1</td><td class="best">69.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="h3" style="margin-top:48px">Tau2Braak in Action</h3>
+    <figure class="clip">
+      <video src="static/video/demo.mp4" poster="static/video/demo_poster.jpg" autoplay muted loop playsinline aria-label="Tau2Braak on a held-out scan"></video>
+      <figcaption><b>One held-out scan.</b> Eight anatomies sampled and staged on one GPU, the expert rule read on eight more samples on the CPU, and a certified Braak V that matches the expert label.</figcaption>
+    </figure>
+
+    <h3 class="h3">Held-Out Example Cases</h3>
+    <figure class="clip">
+      <video src="static/video/cases_internal.mp4" poster="static/video/cases_internal_poster.jpg" autoplay muted loop playsinline aria-label="Held-out scans, one per stage, in every slice"></video>
+      <figcaption><b>Held-out internal scans, one per stage,</b> through every slice of every view: the Tau-PET, the MRI route&rsquo;s Braak regions and Tau2Braak&rsquo;s, with the hotspots the expert rule counts.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== CITATION ============================== -->
+<section class="section section--band" id="citation" aria-labelledby="citation-h">
+  <div class="wrap">
+    <h2 class="h2" id="citation-h">BibTeX</h2>
+    <p class="bib__soon" data-placeholder="BIBTEX">Coming soon. The BibTeX for the paper will be posted here once it is on arXiv.</p>
+  </div>
+</section>
+
+<!-- =========================== ACKNOWLEDGEMENTS =========================== -->
+<section class="section" id="acknowledgements" aria-labelledby="ack-h">
+  <div class="wrap">
+    <h2 class="h2" id="ack-h">Acknowledgements</h2>
+    <div class="ack">
+      <p>Research reported in this publication was supported by the National Institute on Aging of the National Institutes of Health under Award Number U01AG082845. The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Institutes of Health.</p>
+      <p><sup>*</sup>Data used in preparation of this article were obtained from the Alzheimer&rsquo;s Disease Neuroimaging Initiative (ADNI) database (<a href="https://adni.loni.usc.edu">adni.loni.usc.edu</a>). As such, the investigators within the ADNI contributed to the design and implementation of ADNI and/or provided data but did not participate in analysis or writing of this report. A complete listing of ADNI investigators can be found at: <a href="http://adni.loni.usc.edu/wp-content/uploads/how_to_apply/ADNI_Acknowledgement_List.pdf">http://adni.loni.usc.edu/wp-content/uploads/how_to_apply/ADNI_Acknowledgement_List.pdf</a></p>
+      <p>The ADNI data used here were downloaded from the LONI Image and Data Archive on 11 October 2026.</p>
+      <p>Data collection and sharing for the Alzheimer&rsquo;s Disease Neuroimaging Initiative (ADNI) is funded by the National Institute on Aging (National Institutes of Health Grant U19 AG024904). The grantee organization is the Northern California Institute for Research and Education. In the past, ADNI has also received funding from the National Institute of Biomedical Imaging and Bioengineering, the Canadian Institutes of Health Research, and private sector contributions through the Foundation for the National Institutes of Health (FNIH) including generous contributions from the following: AbbVie, Alzheimer&rsquo;s Association; Alzheimer&rsquo;s Drug Discovery Foundation; Araclon Biotech; BioClinica, Inc.; Biogen; Bristol-Myers Squibb Company; CereSpir, Inc.; Cogstate; Eisai Inc.; Elan Pharmaceuticals, Inc.; Eli Lilly and Company; EuroImmun; F. Hoffmann-La Roche Ltd and its affiliated company Genentech, Inc.; Fujirebio; GE Healthcare; IXICO Ltd.; Janssen Alzheimer Immunotherapy Research &amp; Development, LLC.; Johnson &amp; Johnson Pharmaceutical Research &amp; Development LLC.; Lumosity; Lundbeck; Merck &amp; Co., Inc.; Meso Scale Diagnostics, LLC.; NeuroRx Research; Neurotrack Technologies; Novartis Pharmaceuticals Corporation; Pfizer Inc.; Piramal Imaging; Servier; Takeda Pharmaceutical Company; and Transition Therapeutics.</p>
+      <p>The NACC database is funded by NIA/NIH Grant U24 AG072122. SCAN is a multi-institutional project that was funded as a U24 grant (AG067418) by the National Institute on Aging in May 2020.</p>
+      <details>
+        <summary>NACC and SCAN contributing centres</summary>
+        <p>NACC data are contributed by the NIA-funded ADRCs: P30 AG062429 (PI James Brewer, MD, PhD), P30 AG066468 (PI Oscar Lopez, MD), P30 AG062421 (PI Teresa Gomez-Isla, MD), P30 AG066509 (PI Thomas Grabowski, MD), P30 AG066514 (PI Mary Sano, PhD), P30 AG066530 (PI Helena Chui, MD, Arthur Toga, PhD), P30 AG066507 (PI Marilyn Albert, PhD), P30 AG066444 (PI David Holtzman, MD), P30 AG066518 (PIs Lisa Silbert, MD, Kevin Duff, PhD), P30 AG066512 (PI Thomas Wisniewski, MD), P30 AG066462 (PI Scott Small, MD), P30 AG072979 (PI David Wolk, MD), P30 AG072972 (PIs Charles DeCarli, MD, Rachel Whitmer, PhD), P30 AG072976 (PI Andrew Saykin, PsyD), P30 AG072975 (PI Julie Schneider, MD, MS), P30 AG072978 (PI Ann McKee, MD), P30 AG072977 (PI Robert Vassar, PhD), P30 AG066519 (PI Joshua Grill, PhD), P30 AG062677 (PIs Brad Boeve, MD, Ronald Petersen, MD, PhD), P30 AG079280 (PI Jessica Langbaum, PhD), P30 AG062422 (PI Gil Rabinovici, MD), P30 AG066511 (PI Allan Levey, MD, PhD), P30 AG072946 (PI Linda Van Eldik, PhD), P30 AG062715 (PI Sanjay Asthana, MD, FRCP), P30 AG072973 (PI Russell Swerdlow, MD), P30 AG066506 (PIs Glenn Smith, PhD, ABPP, David Lowenstein, PhD, Ranjan Duara, MD), P30 AG066508 (PIs Stephen Strittmatter, MD, PhD, Christopher Van Dyck, MD), P30 AG066515 (PI Victor Henderson, MD, MS), P30 AG072947 (PI Suzanne Craft, PhD), P30 AG072931 (PI Henry Paulson, MD, PhD), P30 AG066546 (PIs Sudha Seshadri, MD, Gladys Maestre, MD, PhD), P30 AG086401 (PI Erik Roberson, MD, PhD), P30 AG086404 (PI Gary Rosenberg, MD), P30 AG086403 (PI Angela Jefferson, PhD), P30 AG072958 (PIs Heather Whitson, MD, Gwenn Garden, MD, PhD), P30 AG072959 (PI Jagan Pillai, MD, PhD), P30 AG092752 (Ihab Hajjar, MD, MS).</p>
+        <p>Data collected by SCAN and shared by NACC are contributed by the NIA-funded ADRCs as follows: Arizona Alzheimer&rsquo;s Center - P30 AG072980 (PI: Eric Reiman, MD); R01 AG069453 (PI: Eric Reiman (contact), MD); P30 AG019610 (PI: Eric Reiman, MD); and the State of Arizona which provided additional funding supporting our center; Boston University - P30 AG013846 (PI Neil Kowall MD); Cleveland ADRC - P30 AG062428 (James Leverenz, MD); Cleveland Clinic, Las Vegas &ndash; P20AG068053; Columbia - P50 AG008702 (PI Scott Small MD); Duke/UNC ADRC &ndash; P30 AG072958; Emory University - P30AG066511 (PI Levey Allan, MD, PhD); Indiana University - R01 AG19771 (PI Andrew Saykin, PsyD); P30 AG10133 (PI Andrew Saykin, PsyD); P30 AG072976 (PI Andrew Saykin, PsyD); R01 AG061788 (PI Shannon Risacher, PhD); R01 AG053993 (PI Yu-Chien Wu, MD, PhD); U01 AG057195 (PI Liana Apostolova, MD); U19 AG063911 (PI Bradley Boeve, MD); and the Indiana University Department of Radiology and Imaging Sciences; Johns Hopkins - P30 AG066507 (PI Marilyn Albert, Phd.); Mayo Clinic - P50 AG016574 (PI Ronald Petersen MD PhD); Mount Sinai - P30 AG066514 (PI Mary Sano, PhD); R01 AG054110 (PI Trey Hedden, PhD); R01 AG053509 (PI Trey Hedden, PhD); New York University - P30AG066512-01S2 (PI Thomas Wisniewski, MD); R01AG056031 (PI Ricardo Osorio, MD); R01AG056531 (PIs Ricardo Osorio, MD; Girardin Jean-Louis, PhD); Northwestern University - P30 AG013854 (PI Robert Vassar PhD); R01 AG045571 (PI Emily Rogalski, PhD); R56 AG045571, (PI Emily Rogalski, PhD); R01 AG067781, (PI Emily Rogalski, PhD); U19 AG073153, (PI Emily Rogalski, PhD); R01 DC008552, (M.-Marsel Mesulam, MD); R01 AG077444, (PIs M.-Marsel Mesulam, MD, Emily Rogalski, PhD); R01 NS075075 (PI Emily Rogalski, PhD); R01 AG056258 (PI Emily Rogalski, PhD); Oregon Health and Science University - P30 AG066518 (PIs Lisa Silbert, MD, Kevin Duff, PhD); R56 AG074321 (PI Jeffrey Kaye, MD); Rush University - P30 AG010161 (PI David Bennett MD); Stanford &ndash; P30AG066515; P50 AG047366 (PI Victor Henderson MD MS); University of Alabama, Birmingham &ndash; P20; University of California, Davis - P30 AG10129 (PI Charles DeCarli, MD); P30 AG072972 (PI Charles DeCarli, MD); University of California, Irvine - P50 AG016573 (PI Frank LaFerla PhD); University of California, San Diego - P30AG062429 (PI James Brewer, MD, PhD); University of California, San Francisco - P30 AG062422 (Rabinovici, Gil D., MD); University of Kansas - P30 AG035982 (Russell Swerdlow, MD); University of Kentucky - P30 AG028283-15S1 (PIs Linda Van Eldik, PhD and Brian Gold, PhD); University of Michigan ADRC - P30AG053760 (PI Henry Paulson, MD, PhD) P30AG072931 (PI Henry Paulson, MD, PhD) Cure Alzheimer&rsquo;s Fund 200775 - (PI Henry Paulson, MD, PhD) U19 NS120384 (PI Charles DeCarli, MD, University of Michigan Site PI Henry Paulson, MD, PhD) R01 AG068338 (MPI Bruno Giordani, PhD, Carol Persad, PhD, Yi Murphey, PhD) S10OD026738-01 (PI Douglas Noll, PhD) R01 AG058724 (PI Benjamin Hampstead, PhD) R35 AG072262 (PI Benjamin Hampstead, PhD) W81XWH2110743 (PI Benjamin Hampstead, PhD) R01 AG073235 (PI Nancy Chiaravalloti, University of Michigan Site PI Benjamin Hampstead, PhD) 1I01RX001534 (PI Benjamin Hampstead, PhD) IRX001381 (PI Benjamin Hampstead, PhD); University of New Mexico - P20 AG068077 (Gary Rosenberg, MD); University of Pennsylvania - State of PA project 2019NF4100087335 (PI David Wolk, MD); Rooney Family Research Fund (PI David Wolk, MD); R01 AG055005 (PI David Wolk, MD); University of Pittsburgh - P50 AG005133 (PI Oscar Lopez MD); University of Southern California - P50 AG005142 (PI Helena Chui MD); University of Washington - P50 AG005136 (PI Thomas Grabowski MD); University of Wisconsin - P50 AG033514 (PI Sanjay Asthana MD FRCP); Vanderbilt University &ndash; P20 AG068082; Wake Forest - P30AG072947 (PI Suzanne Craft, PhD); Washington University, St. Louis - P01 AG03991 (PI John Morris MD); P01 AG026276 (PI John Morris MD); P20 MH071616 (PI Dan Marcus); P30 AG066444 (PI John Morris MD); P30 NS098577 (PI Dan Marcus); R01 AG021910 (PI Randy Buckner); R01 AG043434 (PI Catherine Roe); R01 EB009352 (PI Dan Marcus); UL1 TR000448 (PI Brad Evanoff); U24 RR021382 (PI Bruce Rosen); Avid Radiopharmaceuticals / Eli Lilly; Yale - P50 AG047270 (PI Stephen Strittmatter MD PhD); R01AG052560 (MPI: Christopher van Dyck, MD; Richard Carson, PhD); R01AG062276 (PI: Christopher van Dyck, MD); 1Florida - P30AG066506-03 (PI Glenn Smith, PhD); P50 AG047266 (PI Todd Golde MD PhD)</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>Weill Cornell Medicine &middot; University of Florida &middot; Mila &ndash; Quebec AI Institute</p>
+    <p>Code: <a href="https://github.com/XEILWCM/Tau2Braak">github.com/XEILWCM/Tau2Braak</a> &middot; Contact: <a href="mailto:sdo4011@med.cornell.edu">sdo4011@med.cornell.edu</a></p>
+    <p>Icons: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>; the GitHub mark from <a href="https://github.com/primer/octicons">Primer Octicons</a></p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+  <img alt="">
+</div>
+
+<script src="static/js/site.js"></script>
+</body>
+</html>
