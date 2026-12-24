@@ -15,9 +15,7 @@ Fig. 2 with their captions, Table 3 (7-stage accuracy, five-fold means), Table 4
 acknowledgements (NIH, ADNI, NACC/SCAN). The loops are cut from the narrated main video (caption band cropped,
 silent); the qualitative loop shows internal held-out scans only.
 
-Placeholders (search index.html for data-placeholder):
-- ARXIV_LINK: the arXiv button ("Coming Soon").
-- BIBTEX: the BibTeX entry ("Coming soon" note).
+arXiv: https://arxiv.org/abs/2612.38638 (arXiv button and BibTeX, 23 Dec 2026).
 - Author photos (21 Dec): all five in static/img/authors/, square crops of each author's official portrait; names link
   to those pages: Saurav Dosi (IntelX page photo, sauravdosi.com), Wanbin Tan (UF Medical Physics resident page),
   Hassan Rivaz (users.encs.concordia.ca/~hrivaz), Gloria Chiang and Amir H. Goldan (their Weill Cornell Radiology

@@ -22,9 +22,7 @@
 <a class="skip" href="#main">Skip to Content</a>
 
 <!--
-  PLACEHOLDERS to fill before or after going public. Search this file for data-placeholder:
-    ARXIV_LINK    the arXiv abstract page
-    BIBTEX        the BibTeX entry, once the paper is on arXiv
+  arXiv: https://arxiv.org/abs/2612.38638 (the arXiv button and the BibTeX, since 23 Dec 2026).
   Author photos live in static/img/authors/ as square JPGs (400 x 400 px). If a photo is missing, the initials are
   shown instead.
 -->
@@ -63,8 +61,8 @@
     <p class="hero__contact"><sup>&#9993;</sup>Corresponding author: <a href="mailto:sdo4011@med.cornell.edu">sdo4011@med.cornell.edu</a></p>
 
     <div class="actions">
-      <span class="btn btn--soon" aria-disabled="true" data-placeholder="ARXIV_LINK">
-        <span class="ico-arxiv" aria-hidden="true">arXiv</span><span>arXiv (Coming Soon)</span></span>
+      <a class="btn" href="https://arxiv.org/abs/2612.38638">
+        <span class="ico-arxiv" aria-hidden="true">arXiv</span><span>arXiv</span></a>
       <a class="btn" href="https://github.com/XEILWCM/Tau2Braak">
         <img class="emoji" src="static/img/icons/github.svg" alt="" width="18" height="18"><span>Code</span></a>
       <a class="btn" href="#video">
@@ -218,7 +216,18 @@
 <section class="section section--band" id="citation" aria-labelledby="citation-h">
   <div class="wrap">
     <h2 class="h2" id="citation-h">BibTeX</h2>
-    <p class="bib__soon" data-placeholder="BIBTEX">Coming soon. The BibTeX for the paper will be posted here once it is on arXiv.</p>
+    <div class="bib">
+      <button class="bib__copy" type="button">Copy</button>
+<pre>@misc{dosi2026tau2braakmrifreetaupetbraak,
+      title={Tau2Braak: MRI-Free Tau-PET Braak Staging via Discrete Flow Matching for Alzheimer's Disease},
+      author={Saurav Dosi and Wanbin Tan and Hassan Rivaz and Gloria Chiang and Amir H. Goldan},
+      year={2026},
+      eprint={2612.38638},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.38638},
+}</pre>
+    </div>
   </div>
 </section>
 
