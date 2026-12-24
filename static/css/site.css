@@ -1,6 +1,5 @@
-/* Tau2Braak project page, in the design of the IntelX page (https://irvlutd.github.io/IntelX/): centred
-   title block, plain section titles, justified text, figures with captions. The Tau2Braak palette (Tau orange,
-   2 crimson, Braak violet) replaces IntelX's accent colours; the generic rules are IntelX's. */
+/* Tau2Braak project page: centred title block, plain section titles, justified text, figures with captions, in
+   the Tau2Braak palette (Tau orange, 2 crimson, Braak violet). */
 
 :root {
   --bg: #FFFFFF;

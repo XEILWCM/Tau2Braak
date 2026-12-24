@@ -1,5 +1,4 @@
-/* Tau2Braak project page: the generic behaviour of the IntelX page's site.js (top nav, author photo fallback,
-   placeholders, figure lightbox, BibTeX copy); none of IntelX's demos. */
+/* Tau2Braak project page: top nav, author photo fallback, placeholders, figure lightbox, BibTeX copy. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
