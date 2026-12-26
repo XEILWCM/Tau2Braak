@@ -1,0 +1,16 @@
+# main environment (Python 3.12): DFM, TauStageCNN, SynTauGen, the expert rule, scoring
+# PyTorch 2.13 was used with CUDA 13.0; install the wheel that matches your CUDA from pytorch.org first.
+torch==2.13.0
+torchvision==0.28.0
+numpy==2.5.2
+scipy==1.18.0
+pandas==3.0.5
+nibabel==5.4.2
+scikit-learn==1.9.0
+matplotlib==3.11.1
+networkx==3.6.1
+SimpleITK==2.5.6
+monai==1.6.0
+tqdm==4.70.0
+Pillow==12.3.0
+PyYAML==6.0.3

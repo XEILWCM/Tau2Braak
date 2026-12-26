@@ -1,0 +1,64 @@
+name: release
+
+# A tag such as v1.0.0 publishes a GitHub release of the code. The tag must match the version in CITATION.cff.
+# The release text is .github/release-notes/<tag>.md when that file exists, followed by GitHub's generated
+# changelog; GitHub attaches the source archives itself. Release text keeps every line break, so write each
+# paragraph and bullet on one line.
+#
+#     git tag -a v1.0.0 -m "Tau2Braak v1.0.0"
+#     git push origin v1.0.0
+#
+# Run by hand (workflow_dispatch), it only runs the checks.
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the tag matches CITATION.cff
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="v$(python -c 'import re; print(re.search(r"^version:\s*\"?([^\"\s]+)\"?\s*$", open("CITATION.cff").read(), re.M).group(1))')"
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME, CITATION.cff $version: they must agree."
+            exit 1
+          fi
+
+      - name: Byte-compile every Python file
+        run: python -m compileall -q .
+
+  github_release:
+    name: Create GitHub release
+    needs: check
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release notes
+        run: |
+          notes=".github/release-notes/${GITHUB_REF_NAME}.md"
+          if [ -f "$notes" ]; then cp "$notes" notes.md; else : > notes.md; fi
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Tau2Braak ${{ github.ref_name }}
+          body_path: notes.md
+          generate_release_notes: true

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Environments, cloned baselines and documentation builds
+envs/
+models/baselines/external/
+site/
+_site/
+.website/
+
+# Data, weights and outputs never belong in this repository
+data/
+results/
+models/mriless_runs/
+models/benchmark_runs/
+*.nii
+*.nii.gz
+*.mgz
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.csv
+*.xlsx
+*.log

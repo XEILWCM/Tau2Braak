@@ -1,0 +1,19 @@
+/* The project page's violet as the primary and accent color, with a lighter link color in dark mode. */
+:root > * {
+  --md-primary-fg-color: #7048E8;
+  --md-primary-fg-color--light: #8A6CF0;
+  --md-primary-fg-color--dark: #5A36C9;
+  --md-accent-fg-color: #5A36C9;
+  --md-accent-fg-color--transparent: rgba(112, 72, 232, 0.1);
+  --md-typeset-a-color: #5A36C9;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-accent-fg-color: #B9A5F8;
+  --md-accent-fg-color--transparent: rgba(164, 139, 245, 0.1);
+  --md-typeset-a-color: #A48BF5;
+}
+
+.md-typeset .md-button {
+  margin: 0 0.4rem 0.6rem 0;
+}

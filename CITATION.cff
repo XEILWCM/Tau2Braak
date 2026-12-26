@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Tau2Braak"
+type: software
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/XEILWCM/Tau2Braak"
+url: "https://xeilwcm.github.io/Tau2Braak/"
+authors:
+  - family-names: Dosi
+    given-names: Saurav
+  - family-names: Tan
+    given-names: Wanbin
+  - family-names: Rivaz
+    given-names: Hassan
+  - family-names: Chiang
+    given-names: Gloria
+  - family-names: Goldan
+    given-names: Amir H.
+preferred-citation:
+  type: generic
+  title: "Tau2Braak: MRI-Free Tau-PET Braak Staging via Discrete Flow Matching for Alzheimer's Disease"
+  authors:
+    - family-names: Dosi
+      given-names: Saurav
+    - family-names: Tan
+      given-names: Wanbin
+    - family-names: Rivaz
+      given-names: Hassan
+    - family-names: Chiang
+      given-names: Gloria
+    - family-names: Goldan
+      given-names: Amir H.
+  year: 2026
+  url: "https://arxiv.org/abs/2612.38638"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.38638"
+      description: "arXiv preprint"

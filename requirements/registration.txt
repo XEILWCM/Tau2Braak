@@ -1,0 +1,9 @@
+# envs/registration (Python 3.12): PET-template and multi-atlas baselines (no torch)
+antspyx==0.6.3
+numpy==2.3.5
+scipy==1.15.3
+pandas==3.0.6
+nibabel==5.4.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+statsmodels==0.15.0
