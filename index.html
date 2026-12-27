@@ -405,6 +405,20 @@
 </div>
 <p class="note">Tables 2 and 5. Braak I&ndash;VI regions predicted from the Tau-PET alone, scored against FreeSurfer&rsquo;s regions on the subject&rsquo;s MRI.</p>
     <!-- /tables:anatomy -->
+    </div>
+
+    <div class="anat" id="anat" data-src="static/anatomy/cases.json">
+      <div class="anat__picker" role="group" aria-label="Held-out scan"></div>
+      <figure class="anat__fig">
+        <img class="anat__header" src="static/anatomy/header.webp" width="2070" height="157" alt="Columns: input PET, ground truth (MRI), multi-atlas registration, SynthMorph template, Pseudo-MRI + SynthSeg, nnU-Net, Diff-UNet, CCDM, rectified flow, plain segmentation, pix2pix GAN, D3PM, DiT backbone and Tau2Braak (ours)" loading="lazy">
+        <button class="zoom anat__case" type="button" data-full="" aria-label="Enlarge this case"><img src="" alt="" loading="lazy"></button>
+        <img class="anat__legend" src="static/anatomy/legend.webp" width="2070" height="134" alt="Legend: relative uptake 0.4 to 2.6; Braak I to VI, cerebellar grey matter and off-target regions" loading="lazy">
+        <figcaption class="anat__where"></figcaption>
+      </figure>
+      <p class="note">Held-out scans where Tau2Braak has the best Dice of the 12 methods, from the supplement&rsquo;s Figures S11&ndash;S14: per stage and site, up to the two scans where it leads the next method by the most (no such scan exists at Braak II and IV). Each shows the PET divided by its median head uptake, the MRI anatomy and the 12 methods&rsquo; maps, each from the fold model that held the scan out.</p>
+    </div>
+
+    <div class="tables">
     <!-- tables:cost -->
 <div class="tables__head tables__head--spaced"><h3 class="h3">Cost and Synthetic Data</h3></div>
 <div class="tablewrap">
@@ -597,5 +611,6 @@
 <script src="static/js/cases.js"></script>
 <script src="static/js/tour.js"></script>
 <script src="static/js/curves.js"></script>
+<script src="static/js/anat.js"></script>
 </body>
 </html>
