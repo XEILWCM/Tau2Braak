@@ -182,11 +182,23 @@
     </figure>
 
     <h3 class="h3">Architecture</h3>
-    <figure class="figure" style="margin-top:0">
-      <button class="zoom" type="button" data-full="static/img/fig2_architecture.webp" aria-label="Enlarge the architecture figure">
-        <img src="static/img/fig2_architecture.webp" width="2400" height="984" alt="Tau2Braak architecture: data and expert labels, discrete flow matching, SynTauGen, TauStageCNN and rule rollouts" loading="lazy">
-      </button>
-      <figcaption><b>Tau2Braak architecture.</b> (a) Manual data acquisition and expert labeling. (b) Discrete flow matching samples Braak anatomies from the Tau-PET alone. (c) SynTauGen generates and labels the synthetic scans with the expert rule. (d) TauStageCNN performs stage prediction over average of the sampled anatomies. (e) Rule rollouts explain the stage and certify it or flag a split scan.</figcaption>
+    <figure class="tour" id="tour" style="margin-top:0">
+      <div class="tour__stage">
+        <div class="tour__camera">
+          <img src="static/img/fig2_architecture_hd.webp" width="4095" height="1677" alt="Tau2Braak architecture: data and expert labels, discrete flow matching, SynTauGen, TauStageCNN and rule rollouts">
+        </div>
+      </div>
+      <div class="tour__bar">
+        <div class="tour__ctl">
+          <button type="button" class="iconbtn tour__play" aria-pressed="true" aria-label="Pause the tour">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+          </button>
+          <div class="tour__steps" role="tablist" aria-label="Tour stops"></div>
+          <button type="button" class="linkbtn zoom zoom--text" data-full="static/img/fig2_architecture_hd.webp">Full Figure</button>
+        </div>
+        <div class="tour__cap" aria-live="polite"></div>
+      </div>
     </figure>
 
     <h3 class="h3">Discrete Flow Matching</h3>
@@ -573,5 +585,6 @@
 
 <script src="static/js/site.js"></script>
 <script src="static/js/cases.js"></script>
+<script src="static/js/tour.js"></script>
 </body>
 </html>
