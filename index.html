@@ -469,6 +469,44 @@
       <figcaption><b>One held-out scan.</b> Eight anatomies sampled and staged on one GPU, the expert rule read on eight more samples on the CPU, and a certified Braak V that matches the expert label.</figcaption>
     </figure>
 
+    <h3 class="h3">Replay the Rule Rollouts</h3>
+    <div class="cases roll" id="roll" data-src="static/demo/demo.json">
+      <div class="cases__bar">
+        <div class="seg seg--tabs" role="tablist" aria-label="Scan">
+          <button type="button" role="tab" data-case="cert">Certified Scan</button>
+          <button type="button" role="tab" data-case="flag">Flagged Scan</button>
+        </div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="sag">Sagittal</button>
+          <button type="button" data-view="cor">Coronal</button>
+          <button type="button" data-view="ax">Axial</button>
+        </div>
+      </div>
+      <div class="roll__samples" role="group" aria-label="Rollout sample"></div>
+      <div class="cases__grid">
+        <figure class="cases__panel">
+          <figcaption>Tau-PET <small>Input</small></figcaption>
+          <div class="cases__img" role="img" aria-label="The Tau-PET, one slice"></div>
+        </figure>
+        <figure class="cases__panel">
+          <figcaption>MRI Route <small>MRI + FreeSurfer</small></figcaption>
+          <div class="cases__img" role="img" aria-label="Braak regions from FreeSurfer on the subject's MRI"><span class="cases__tag" data-tag="mri"></span></div>
+        </figure>
+        <figure class="cases__panel cases__panel--ours">
+          <figcaption>Rollout <span class="roll__which">1</span> <small>Sampled From the Tau-PET</small></figcaption>
+          <div class="cases__img" role="img" aria-label="Braak regions of one sample drawn from the Tau-PET"><span class="cases__tag roll__readtag" data-tag="read"></span></div>
+        </figure>
+      </div>
+      <div class="cases__ctl">
+        <button type="button" class="cases__play" aria-pressed="true" aria-label="Pause the sweep"></button>
+        <input type="range" class="cases__slider" min="0" max="89" value="45" aria-label="Slice">
+        <span class="cases__count"></span>
+      </div>
+      <div class="roll__tools"><button type="button" class="roll__cycle" aria-pressed="false">Cycle Through the 8 Samples</button></div>
+      <p class="cases__verdict"></p>
+      <p class="note">The two held-out scans of Fig. 1 and Fig. 2(e), each by the fold model that held it out: eight anatomies sampled from the Tau-PET at temperature 1.5, and on each the expert rule&rsquo;s read; white outlines mark the hotspots it counts. When all eight reads agree, Tau2Braak certifies the stage; when they split, it flags the scan for the MRI route.</p>
+    </div>
+
     <h3 class="h3">Explore the Cases</h3>
     <div class="cases" id="cases" data-src="static/cases/cases.json">
       <div class="cases__bar">
@@ -627,5 +665,6 @@
 <script src="static/js/curves.js"></script>
 <script src="static/js/anat.js"></script>
 <script src="static/js/story.js"></script>
+<script src="static/js/demo.js"></script>
 </body>
 </html>

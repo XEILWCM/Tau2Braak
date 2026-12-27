@@ -1,0 +1,54 @@
+{
+ "sweep": {
+  "n": 90,
+  "cols": 10,
+  "rows": 9,
+  "tw": 216,
+  "th": 184,
+  "views": [
+   "sag",
+   "cor",
+   "ax"
+  ]
+ },
+ "cases": [
+  {
+   "id": "cert",
+   "label": "V",
+   "network": "V",
+   "p": 0.5179,
+   "reads": [
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V"
+   ],
+   "certified": true,
+   "out": "V",
+   "rule_mri": "V"
+  },
+  {
+   "id": "flag",
+   "label": "IV",
+   "network": "III",
+   "p": null,
+   "reads": [
+    "III",
+    "IV",
+    "III",
+    "IV",
+    "IV",
+    "IV",
+    "IV",
+    "III"
+   ],
+   "certified": false,
+   "out": "III",
+   "rule_mri": "IV"
+  }
+ ]
+}

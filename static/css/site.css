@@ -426,3 +426,18 @@ p { margin: 0 0 14px; }
 .story__tag--r { right: 8px; text-align: right; }
 @media (max-width: 860px) { .story { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .story { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------ rule-rollouts replay */
+.roll { margin-top: 18px; }
+.roll__samples { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 16px 0 14px; }
+.roll__samples button { display: grid; justify-items: center; gap: 1px; min-width: 46px; padding: 5px 8px 4px; border: 1.5px solid var(--c);
+  border-radius: 10px; background: #FFFFFF; color: var(--ink); cursor: pointer; }
+.roll__samples button[aria-pressed="true"] { background: var(--c); color: #FFFFFF; }
+.roll__samples button.is-zero[aria-pressed="true"] { color: var(--ink); }
+.roll__n { font: 500 10px/1 var(--f-mono); opacity: .8; }
+.roll__read { font: 600 15px/1.1 var(--f-display); }
+.roll__readtag .spill { margin-left: 3px; }
+.roll__tools { display: flex; justify-content: center; margin-top: 10px; }
+.roll__cycle { border: 1px solid var(--line-2); background: #FFFFFF; border-radius: 999px; padding: 6px 14px; font: 500 13px/1.1 var(--f-body); color: var(--ink-2); cursor: pointer; }
+.roll__cycle[aria-pressed="true"] { background: #363636; border-color: #363636; color: #FFFFFF; }
+@media (max-width: 640px) { .roll__samples { gap: 4px; } .roll__samples button { min-width: 36px; padding: 4px 5px 3px; } }
