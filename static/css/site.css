@@ -263,3 +263,4 @@ p { margin: 0 0 14px; }
 .ack p { margin: 0 0 12px; }
 .ack details { margin: 0 0 12px; }
 .ack summary { cursor: pointer; color: var(--link); }
+.ack a { overflow-wrap: anywhere; }   /* lets the long ADNI list URL wrap on phones */
