@@ -35,8 +35,13 @@ def main():
     ap.add_argument('--samples', type=int, default=8)
     ap.add_argument('--steps', type=int, default=6)
     ap.add_argument('--temp', type=float, default=1.5, help="the rule rollouts' sampling temperature")
+    ap.add_argument('--weights', default=str(REPO / 'weights'), help='folder with tau2braak_f<fold>.json and the checkpoints it names')
     a = ap.parse_args()
-    os.environ['EXT_FOLD'] = str(a.fold)
+    wdir = Path(a.weights)
+    const = json.load(open(wdir / f'tau2braak_f{a.fold}.json'))
+    for f in (const['dfm'], const['cnn']):
+        if not (wdir / f).exists():
+            raise SystemExit(f'{wdir / f} not found: the trained weights are not public at this time (see weights/README.md)')
     sys.path.insert(0, str(REPO))
     pool = mp.get_context('fork').Pool(a.samples, initializer=_init_worker)
     t_all = time.time()
@@ -50,25 +55,23 @@ def main():
     from models.braak_mriless.anatomy_dfm import SelfCondUNet, sample_dfm
     from models.braak_mriless.dfm_phase2 import load
     from models.braak_mriless.eval_cv_epochs import cum_all
-    from models.braak_mriless.eval_ensemble import load_cnn
+    from models.braak_mriless.eval_ensemble import load_cnn_file
     from models.braak_mriless.eval_mriless_staging import braak_of, paste, to_1mm
     from models.braak_mriless.rule_on_anatomy import pseudo_aparc
     from models.braak_seg3d import hotspot_rule as HR
     from models.braak_mriless.suvr_reference import reference_value, up2
-    from models.external.ext_eval_common import EPOCHS_DIR, PRIOR, site_c
-    from models.masked_attention_classification_3d.label_prior import class_probs, run_priors
+    from models.masked_attention_classification_3d.label_prior import class_probs
     dev = torch.device('cuda')
     sync = torch.cuda.synchronize
     t0 = time.time()
     img = nib.load(a.pet)
     vol = np.asarray(img.dataobj, dtype=np.float32)
     assert vol.shape == (256, 256, 256), 'expects the 1 mm, 256^3 preprocessed space'
-    dfm, _ = load(REPO / f'models/mriless_runs/anatomy_dfm_cv_f{a.fold}/best.pt', SelfCondUNet)
-    run = f'cv_cnn_dfmsamp_f{a.fold}'
-    ep = int(pd.read_csv(EPOCHS_DIR / f'dfm_cv__{run}_best_val_per_scan.csv').epoch.unique()[0])
-    cnn = load_cnn(run, ep)
-    pi_train, pi_real = run_priors(cnn.train_config, f"{PRIOR['cache']}/synth_cvf{a.fold}_manifest.csv", f"{PRIOR['cache']}/real_train_cvf{a.fold}_manifest.csv")
-    c = site_c('dfm_cv')
+    dfm, _ = load(wdir / const['dfm'], SelfCondUNet)
+    run, ep = (const['network'], int(const['epoch']))
+    cnn = load_cnn_file(wdir / const['cnn'])
+    pi_train, pi_real = (np.array(const['prior_train']), np.array(const['prior_real']))
+    c = float(const['suvr_constant'])
     pet1 = torch.from_numpy(vol).to(dev)
     pet2 = torch.from_numpy(np.asarray(pool_pet(vol), np.float32)).to(dev)[None]
     pet_c, _, center = make_inputs(pet2)

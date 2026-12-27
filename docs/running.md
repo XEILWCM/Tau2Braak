@@ -24,6 +24,7 @@ SUV and SUVR both work, since Tau2Braak computes its own SUVR reference in the p
 | `--samples` | `8` | sampled anatomies per scan (and CPU workers for the rule) |
 | `--steps` | `6` | discrete flow matching steps per sample |
 | `--temp` | `1.5` | the rule rollouts' sampling temperature |
+| `--weights` | `weights/` | the folder with `tau2braak_f<fold>.json` and the two checkpoints it names |
 
 ## Steps
 

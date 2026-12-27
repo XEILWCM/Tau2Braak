@@ -46,6 +46,7 @@ git -C models/baselines/external/Diff-UNet checkout 7fcc6fe
 
 ## Model Weights
 
-The trained weights are not public at this time. The scripts read them from the repository: the anatomy model of
-fold `k` from `models/mriless_runs/anatomy_dfm_cv_f<k>/best.pt` and TauStageCNN from
-`models/benchmark_runs/<run>/checkpoints/`.
+The trained weights are not public at this time. Tau2Braak reads them from `weights/`: for fold `k`,
+`tau2braak_f<k>.json` (the fold's constants, already in the repository), `anatomy_dfm_f<k>.pt` (the anatomy model) and
+`tau_stage_cnn_f<k>.pth` (TauStageCNN). The training and evaluation scripts keep their runs in
+`models/mriless_runs/<run>/` and `models/benchmark_runs/<run>/`.

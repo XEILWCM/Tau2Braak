@@ -146,7 +146,8 @@ git clone https://github.com/LarsDoorenbos/ccdm-stochastic-segmentation models/b
 git clone https://github.com/ge-xing/Diff-UNet models/baselines/external/Diff-UNet
 ```
 
-The trained weights are not public at this time.
+The trained weights are not public at this time. [`weights/`](weights/README.md) holds each fold's constants, and the
+checkpoints go there once they are released.
 
 ## Usage
 
@@ -187,6 +188,7 @@ page lists the cross-validation steps for each fold.
 | `models/external/` | shared definitions of the external evaluation |
 | `models/baselines/` | every baseline and the cross-validation rows |
 | `requirements/` | one file per environment |
+| `weights/` | each fold's constants; the checkpoints go here |
 | `docs/` | the documentation site |
 
 ## Documentation

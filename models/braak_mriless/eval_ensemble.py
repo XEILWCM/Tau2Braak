@@ -20,6 +20,9 @@ G4 = np.array([0, 1, 1, 2, 2, 3, 3])
 
 def load_cnn(run, epoch):
     path = glob.glob(str(REPO / f'models/benchmark_runs/{run}/checkpoints/epoch{epoch:03d}_*.pth'))[0]
+    return load_cnn_file(path)
+
+def load_cnn_file(path):
     ck = torch.load(path, map_location='cpu', weights_only=False)
     cfg = ck['config']
     m = Braak3DCNN_L(in_channels=8, base_channels=cfg['base_channels'], dropout=cfg['dropout'], num_classes=ck['num_classes'], drop_path=cfg['drop_path'])

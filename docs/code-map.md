@@ -4,6 +4,7 @@
 |---|---|
 | `tau2braak_infer.py` | Tau2Braak on one Tau-PET scan |
 | `requirements/` | one file per environment (see [Get Started](get-started.md)) |
+| `weights/` | each fold's constants; the checkpoints go here (see [Model Weights](get-started.md#model-weights)) |
 | `models/braak_mriless/` | the anatomy models, their training and sampling, and the staging evaluation |
 | `models/masked_attention_classification_3d/` | TauStageCNN |
 | `models/synthetic_data_generator/` | SynTauGen |
