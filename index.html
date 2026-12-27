@@ -419,11 +419,50 @@
       <figcaption><b>One held-out scan.</b> Eight anatomies sampled and staged on one GPU, the expert rule read on eight more samples on the CPU, and a certified Braak V that matches the expert label.</figcaption>
     </figure>
 
-    <h3 class="h3">Held-Out Example Cases</h3>
-    <figure class="clip">
-      <video src="static/video/cases_internal.mp4" poster="static/video/cases_internal_poster.jpg" autoplay muted loop playsinline aria-label="Held-out scans, one per stage, in every slice"></video>
-      <figcaption><b>Held-out internal scans, one per stage,</b> through every slice of every view: the Tau-PET, the MRI route&rsquo;s Braak regions and Tau2Braak&rsquo;s, with the hotspots the expert rule counts.</figcaption>
-    </figure>
+    <h3 class="h3">Explore the Cases</h3>
+    <div class="cases" id="cases" data-src="static/cases/cases.json">
+      <div class="cases__bar">
+        <div class="seg seg--tabs cases__cohorts" role="tablist" aria-label="Cohort">
+          <button type="button" role="tab" data-cohort="internal">Internal (Held Out)</button>
+          <button type="button" role="tab" data-cohort="external">External (ADNI4, NACC)</button>
+        </div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="sag">Sagittal</button>
+          <button type="button" data-view="cor">Coronal</button>
+          <button type="button" data-view="ax">Axial</button>
+        </div>
+      </div>
+      <div class="cases__stages" role="group" aria-label="Expert label"></div>
+      <div class="cases__grid">
+        <figure class="cases__panel">
+          <figcaption>Tau-PET <small>Input</small></figcaption>
+          <div class="cases__img" role="img" aria-label="The Tau-PET, one slice"></div>
+        </figure>
+        <figure class="cases__panel">
+          <figcaption>MRI Route <small>MRI + FreeSurfer</small></figcaption>
+          <div class="cases__img" role="img" aria-label="Braak regions from FreeSurfer on the subject's MRI"><span class="cases__tag" data-tag="mri"></span></div>
+        </figure>
+        <figure class="cases__panel cases__panel--ours">
+          <figcaption>Tau2Braak <small>Tau-PET Only</small></figcaption>
+          <div class="cases__img" role="img" aria-label="Braak regions sampled from the Tau-PET by Tau2Braak"><span class="cases__badge"></span><span class="cases__tag" data-tag="ours"></span></div>
+        </figure>
+      </div>
+      <div class="cases__ctl">
+        <button type="button" class="cases__play" aria-pressed="true" aria-label="Pause the sweep"></button>
+        <input type="range" class="cases__slider" min="0" max="89" value="45" aria-label="Slice">
+        <span class="cases__count"></span>
+      </div>
+      <div class="cases__reads"><span class="cases__label">Rule Rollouts</span><span class="cases__reads-pills"></span></div>
+      <p class="cases__verdict"></p>
+      <div class="cases__legend">
+        <span class="cases__bar-pet"><span>Tau-PET</span><i></i><span>0.4&ndash;2.6</span></span>
+        <span>Braak Regions</span>
+        <span class="sw" style="--c:#2a78d6">I</span><span class="sw" style="--c:#1baf7a">II</span><span class="sw" style="--c:#8fc31f">III</span>
+        <span class="sw" style="--c:#eda100">IV</span><span class="sw" style="--c:#eb6834">V</span><span class="sw" style="--c:#d62f5a">VI</span>
+        <span class="hot">Counted Hotspots</span>
+      </div>
+      <p class="note">Held-out scans, one per expert label, picked as in the supplement&rsquo;s Figures S3 (internal) and S4 (ADNI4 and NACC, fold-0 model), each through every slice of the chosen view. The Tau-PET is divided by its median head uptake. Tau2Braak&rsquo;s regions are the consensus of its eight samples; white outlines mark the hotspots the expert rule counts.</p>
+    </div>
   </div>
 </section>
 
@@ -533,5 +572,6 @@
 </div>
 
 <script src="static/js/site.js"></script>
+<script src="static/js/cases.js"></script>
 </body>
 </html>
