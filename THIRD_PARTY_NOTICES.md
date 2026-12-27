@@ -77,3 +77,9 @@ These baselines run from their authors' code, which is not included here; their 
 
 FreeSurfer 8.2.0 (SynthSeg, SynthMorph) and the Python packages in `requirements/` are installed separately under
 their own licenses.
+
+## Twemoji and Simple Icons
+
+The icons in `docs/assets/` use Twemoji graphics (https://github.com/jdecked/twemoji), copyright Twitter, Inc. and
+other contributors, licensed under CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/); the brain icon is
+recolored. The brand icons come from Simple Icons (https://simpleicons.org/, CC0 1.0).
