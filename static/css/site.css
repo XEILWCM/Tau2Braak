@@ -363,3 +363,27 @@ p { margin: 0 0 14px; }
   transition: left 1.05s cubic-bezier(.65, .02, .2, 1), top 1.05s cubic-bezier(.65, .02, .2, 1), width 1.05s cubic-bezier(.65, .02, .2, 1), height 1.05s cubic-bezier(.65, .02, .2, 1), box-shadow .6s; }
 .tour__spot.is-off { box-shadow: 0 0 0 9000px rgba(255, 255, 255, 0); }
 @media (prefers-reduced-motion: reduce) { .tour__spot { transition: none; } }
+
+/* ------------------------------------------------- Fig. 3, interactive */
+.curves { margin-top: 18px; }
+.curves__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin-bottom: 10px; }
+.curves__legend button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: #FFFFFF; font: 500 13px/1.1 var(--f-body); color: var(--ink); cursor: pointer; }
+.curves__legend button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.curves__legend svg { width: 28px; height: 12px; overflow: visible; }
+.curves__panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.curves__panels svg { width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.curves__title { font: 600 13.5px var(--f-display); fill: var(--ink); }
+.curves__tick { font: 500 10px var(--f-mono); fill: var(--mute); }
+.curves__label { font: 500 10.5px var(--f-body); fill: var(--ink-2); }
+.curves__grid { stroke: var(--line); stroke-width: 1; }
+.curves__axis { stroke: var(--ink-2); stroke-width: 1; }
+.curves__guide { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.curves__series .is-at { transform-box: fill-box; transform-origin: center; transform: scale(1.45); }
+.curves__xlabel { margin: 0; text-align: center; font-size: 13px; color: var(--ink-2); }
+.curves__ctl { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 10px auto 0; font-size: 14px; color: var(--ink-2); }
+.curves__slider { width: min(320px, 50vw); accent-color: var(--accent); }
+.curves__at { min-width: 44px; font: 600 14px/1 var(--f-mono); color: var(--ink); }
+.curves .tablewrap { margin-top: 8px; }
+.curves.is-error .curves__panels::after { content: "The chart could not be loaded."; grid-column: 1 / -1; text-align: center; color: var(--mute); }
+@media (max-width: 640px) { .curves__panels { grid-template-columns: 1fr; gap: 14px; } }

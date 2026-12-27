@@ -333,6 +333,16 @@
 <p class="note">Table 3. Tau2Braak staging against the expert labels, in subject-level 5-fold cross-validation on the internal dataset and with the five fold models on ADNI4 and NACC. Here, CNN means TauStageCNN. All staging networks train on real and synthetic internal scans.</p>
     <!-- /tables:staging -->
     </div>
+
+    <h3 class="h3">Rule Rollouts Flag Errors</h3>
+    <div class="curves" id="curves" data-src="static/data/rollout_curves.json">
+      <div class="curves__legend" role="group" aria-label="Show or hide a method"></div>
+      <div class="curves__panels"></div>
+      <p class="curves__xlabel">Most trusted scans kept (%)</p>
+      <div class="curves__ctl"><label for="curves-at">Keep the most trusted</label><input id="curves-at" type="range" class="curves__slider"><b class="curves__at"></b></div>
+      <div class="tablewrap"><table class="tbl tbl--small curves__read"></table></div>
+      <p class="note">Figure 3. Rule rollouts flag errors. 7-stage accuracy on the scans each method trusts most. Tau2Braak ranks them by rollout agreement. Internal: 167 test scans pooled over the folds; ADNI4, NACC: mean of the five fold models.</p>
+    </div>
     <div class="tables">
     <!-- tables:anatomy -->
 <div class="tables__head tables__head--spaced"><h3 class="h3">Anatomy From the Tau-PET</h3><div class="seg seg--tabs" role="tablist" data-tabs="anatomy"><button type="button" role="tab" data-tab="internal">Internal (167 Scans)</button><button type="button" role="tab" data-tab="adni4">ADNI4</button><button type="button" role="tab" data-tab="nacc">NACC</button></div></div>
@@ -586,5 +596,6 @@
 <script src="static/js/site.js"></script>
 <script src="static/js/cases.js"></script>
 <script src="static/js/tour.js"></script>
+<script src="static/js/curves.js"></script>
 </body>
 </html>
