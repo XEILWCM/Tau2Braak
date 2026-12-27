@@ -47,4 +47,16 @@
       if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText).then(function () { b.textContent = 'Copied'; b.classList.add('is-done'); });
     });
   });
+
+  /* the paper's tables: each [data-tabs] bar shows one of its [data-panel="bar:tab"] panels */
+  $$('[data-tabs]').forEach(function (bar) {
+    var key = bar.getAttribute('data-tabs'), btns = $$('button', bar);
+    var panels = $$('[data-panel^="' + key + ':"]');
+    function pick(name) {
+      btns.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false'); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== key + ':' + name; });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-tab')); }); });
+    if (btns.length) pick(btns[0].getAttribute('data-tab'));
+  });
 })();
