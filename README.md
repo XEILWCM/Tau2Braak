@@ -19,16 +19,11 @@
 
 <sup>1</sup>Weill Cornell Medicine &nbsp;&nbsp; <sup>2</sup>University of Florida &nbsp;&nbsp; <sup>3</sup>Mila - Quebec AI Institute
 
-<br>
-
 <a href="https://arxiv.org/abs/2612.38638"><img src="docs/assets/buttons/arxiv.svg" height="30" alt="arXiv"></a>
 <a href="https://xeilwcm.github.io/Tau2Braak/"><img src="docs/assets/buttons/project-page.svg" height="30" alt="Project Page"></a>
 <a href="https://xeilwcm.github.io/Tau2Braak/#video"><img src="docs/assets/buttons/video.svg" height="30" alt="Video"></a>
 <a href="https://xeilwcm.github.io/Tau2Braak/docs/"><img src="docs/assets/buttons/docs.svg" height="30" alt="Docs"></a>
 <a href="#citation"><img src="docs/assets/buttons/bibtex.svg" height="30" alt="BibTeX"></a>
-
-<br>
-<br>
 
 <a href="https://xeilwcm.github.io/Tau2Braak/docs/"><img alt="Docs" src="https://img.shields.io/badge/Docs-MkDocs-526CFE?style=flat-square&logo=materialformkdocs&logoColor=white"></a>
 <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white">
@@ -36,9 +31,6 @@
 <img alt="CUDA 13.0" src="https://img.shields.io/badge/CUDA-13.0-76B900?style=flat-square&logo=nvidia&logoColor=white">
 <a href="https://github.com/XEILWCM/Tau2Braak/releases"><img alt="Release" src="https://img.shields.io/github/v/release/XEILWCM/Tau2Braak?style=flat-square&label=Release&color=7048E8"></a>
 <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
-
-<br>
-<br>
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/tau2braak-overview-still.webp">
