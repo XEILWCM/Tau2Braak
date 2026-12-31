@@ -441,3 +441,38 @@ p { margin: 0 0 14px; }
 .roll__cycle { border: 1px solid var(--line-2); background: #FFFFFF; border-radius: 999px; padding: 6px 14px; font: 500 13px/1.1 var(--f-body); color: var(--ink-2); cursor: pointer; }
 .roll__cycle[aria-pressed="true"] { background: #363636; border-color: #363636; color: #FFFFFF; }
 @media (max-width: 640px) { .roll__samples { gap: 4px; } .roll__samples button { min-width: 36px; padding: 4px 5px 3px; } }
+
+/* ------------------------------------------------------- touch screens */
+.slider { display: block; width: 100%; padding: 10px 0; cursor: pointer; touch-action: pan-y; }
+.slider input[type="range"] { display: block; width: 100%; margin: 0; pointer-events: none; }
+.cases__grid { touch-action: pan-y; }
+.story__compare { touch-action: pan-y; cursor: ew-resize; }
+.story__handle { position: absolute; top: 50%; left: var(--pos); z-index: 2; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  background: #FFFFFF; border: 2px solid var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); pointer-events: none; }
+.story__handle::before { content: "\25C2\25B8"; position: absolute; inset: 0; display: grid; place-items: center; font: 600 13px/1 var(--f-body); color: var(--accent); letter-spacing: 1px; }
+.story__compare:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+.lightbox.is-wide { place-items: center start; }
+.lightbox.is-wide img { width: 240vw; max-width: none; }
+.anat__hint { display: none; }
+@media (max-width: 760px) {
+  /* a table wider than the screen scrolls under its caption, which stays in view */
+  .tablewrap { container-type: inline-size; }
+  .tablewrap .tbl caption { position: sticky; left: 0; width: calc(100vw - 32px); width: 100cqw; box-sizing: border-box; }
+  /* and its row names and group labels with it */
+  .tablewrap .tbl th:first-child, .tablewrap .tbl td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+  .tablewrap .tbl tr:not(.group) > :first-child { white-space: normal; width: 8.5em; min-width: 8.5em; font-size: 13.5px; line-height: 1.3; box-shadow: inset -1px 0 0 var(--line-2); }
+  .tablewrap .tbl tr.is-ours td:first-child { background: var(--accent-soft); }
+  .tablewrap .tbl tr.group td > span { position: sticky; left: 10px; display: inline-block; max-width: calc(100cqw - 20px); line-height: 1.4; }
+  .anat__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .anat__scroll > * { min-width: 760px; }
+  .anat__hint { display: block; margin: 0 0 6px; text-align: center; font-size: 12.5px; color: var(--mute); }
+}
+@media (max-width: 640px) {
+  .seg button { padding: 9px 11px; }
+  .seg--tabs button { padding: 10px 12px; }
+  .tour__steps button { padding: 8px 11px; }
+  .cases__play, .iconbtn { width: 40px; height: 40px; line-height: 40px; }
+  .cases__stages button { min-width: 40px; padding: 9px 6px 8px; }
+  .roll__samples button { padding: 6px 5px 5px; }
+  .roll__cycle { padding: 10px 16px; }
+}

@@ -30,7 +30,16 @@
 
   /* lightbox for the figures */
   var lb = $('#lightbox'), lbImg = lb && $('img', lb), lbFrom = null;
-  function openLB(src, alt, from) { lbImg.src = src; lbImg.alt = alt || ''; lb.hidden = false; lbFrom = from; $('.lightbox__close', lb).focus(); document.documentElement.style.overflow = 'hidden'; }
+  function openLB(src, alt, from) {
+    lb.classList.remove('is-wide');
+    lbImg.onload = function () {                     // on a phone, a wide figure opens wider than the screen and scrolls
+      if (window.innerWidth < 760 && lbImg.naturalWidth / lbImg.naturalHeight > 1.4) {
+        lb.classList.add('is-wide');
+        lb.scrollLeft = (lb.scrollWidth - lb.clientWidth) / 2;
+      }
+    };
+    lbImg.src = src; lbImg.alt = alt || ''; lb.hidden = false; lbFrom = from; $('.lightbox__close', lb).focus(); document.documentElement.style.overflow = 'hidden';
+  }
   function closeLB() { lb.hidden = true; lbImg.removeAttribute('src'); document.documentElement.style.overflow = ''; if (lbFrom) lbFrom.focus(); }
   $$('[data-full]').forEach(function (b) {
     b.addEventListener('click', function () { var i = $('img', b); openLB(b.getAttribute('data-full'), i ? i.alt : '', b); });
@@ -46,6 +55,30 @@
       var pre = $('pre', b.parentNode);
       if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.innerText).then(function () { b.textContent = 'Copied'; b.classList.add('is-done'); });
     });
+  });
+
+  /* range sliders (slices, Fig. 3): a press or a drag anywhere on the track sets the value, on touch screens too, where
+     a native slider only follows its thumb; the input keeps focus and the arrow keys */
+  $$('.cases__slider, .curves__slider').forEach(function (input) {
+    var host = document.createElement('span');
+    host.className = 'slider';
+    input.parentNode.insertBefore(host, input);
+    host.appendChild(input);
+    function set(ev) {
+      var r = input.getBoundingClientRect(), f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      var min = +input.min || 0, max = +input.max || 100, step = +input.step || 1;
+      var v = Math.round((min + f * (max - min)) / step) * step;
+      if (+input.value !== v) { input.value = v; input.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+    var dragging = false;
+    host.addEventListener('pointerdown', function (ev) {
+      if (ev.button) return;
+      dragging = true;
+      try { host.setPointerCapture(ev.pointerId); } catch (e) { /* no live pointer to capture */ }
+      input.focus({ preventScroll: true }); set(ev); ev.preventDefault();
+    });
+    host.addEventListener('pointermove', function (ev) { if (dragging) set(ev); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (e) { host.addEventListener(e, function () { dragging = false; }); });
   });
 
   /* the paper's tables: each [data-tabs] bar shows one of its [data-panel="bar:tab"] panels */

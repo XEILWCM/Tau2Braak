@@ -129,4 +129,26 @@
     kick();
   }
   setPlaying(playing);
+  function SLICE(v) { if (v !== undefined) state.slice = v; return state.slice; }
+
+  /* a sideways drag on the panels scrubs the slices (a vertical swipe still scrolls the page) */
+  (function scrub() {
+    var grid = $('.cases__grid'), x0 = 0, y0 = 0, s0 = 0, down = false, drag = false;
+    grid.addEventListener('pointerdown', function (ev) {
+      if (ev.button || !S) return;
+      down = true; drag = false; x0 = ev.clientX; y0 = ev.clientY; s0 = SLICE();
+    });
+    grid.addEventListener('pointermove', function (ev) {
+      if (!down) return;
+      var dx = ev.clientX - x0;
+      if (!drag) {                                   // a clear sideways move starts a scrub; anything else is left alone
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(ev.clientY - y0)) return;
+        drag = true; setPlaying(false);
+        try { grid.setPointerCapture(ev.pointerId); } catch (e) { /* no live pointer to capture */ }
+      }
+      var w = grid.getBoundingClientRect().width, v = Math.round(s0 + dx / w * S.n * 1.5);
+      SLICE(Math.min(S.n - 1, Math.max(0, v))); paint();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (e) { grid.addEventListener(e, function () { down = drag = false; }); });
+  })();
 })();

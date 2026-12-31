@@ -74,6 +74,18 @@
     kick();
   }
   play.addEventListener('click', function () { setPlaying(!playing); });
+  (function swipe() {                                // a sideways swipe on the figure goes to the next or previous stop
+    var x0 = null, y0 = 0;
+    stage.style.touchAction = 'pan-y';
+    stage.addEventListener('pointerdown', function (ev) { x0 = ev.clientX; y0 = ev.clientY; });
+    stage.addEventListener('pointerup', function (ev) {
+      if (x0 === null) return;
+      var dx = ev.clientX - x0, dy = ev.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(i + (dx < 0 ? 1 : -1)); setPlaying(false); }
+    });
+    stage.addEventListener('pointercancel', function () { x0 = null; });
+  })();
   window.addEventListener('resize', frame);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); }, { threshold: 0.25 }).observe(stage);
